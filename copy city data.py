@@ -129,7 +129,7 @@ except Exception as e: failed.append('boxes'); print('boxes failed:', e)
 
 # hydrants
 HF = ['HYDRANT_ID', 'CAD_ADDR', 'STREET_NUM', 'STREET_NAM', 'CROSS_STRE', 'CORNER_POS', 'LOCATION_D', 'LOCATION_1',
-      'SRC_MAIN_S', 'FEAT_STATU', 'CONDITION', 'DATEABANDO', 'RESP_AGENC', 'SERVICE']
+      'SRC_MAIN_S', 'FEAT_STATU', 'CONDITION', 'DATEABANDO', 'RESP_AGENC', 'SERVICE', 'INSP_DATE']   # INSP_DATE: DPW's last inspection (Dec 2026)
 DPW = os.environ.get('DPW_URL', 'https://dpwview.baltimorecity.gov/agsprd/rest/services/Hydrants/MapServer')
 def dpw_hydrants():
     # DPW's own hydrant map: one layer per status (0 in service, 1 pending inspection, 2 repairs needed, 3 out of service, 4 no inspection)
@@ -143,7 +143,8 @@ def dpw_hydrants():
                     'STREET_NAM': attr(a, 'STREET_NAME'), 'CROSS_STRE': attr(a, 'CROSS_STREET'), 'CORNER_POS': attr(a, 'CORNER_POSITION'),
                     'LOCATION_D': attr(a, 'LOCATION_DESCRIPTION'), 'LOCATION_1': attr(a, 'LOCATION_DESCRIPTION2'), 'SRC_MAIN_S': attr(a, 'SRC_MAIN_SIZE'),
                     'FEAT_STATU': attr(a, 'FEAT_STATUS'), 'CONDITION': attr(a, 'CONDITION'), 'DATEABANDO': attr(a, 'DATEABANDONED'),
-                    'RESP_AGENC': attr(a, 'RESP_AGENCY'), 'SERVICE': flags.get(layer) or attr(a, 'SERVICE')}
+                    'RESP_AGENC': attr(a, 'RESP_AGENCY'), 'SERVICE': flags.get(layer) or attr(a, 'SERVICE'),
+                    'INSP_DATE': attr(a, 'INSP_DATE')}
             rows.append([r6(g['x']), r6(g['y'])] + [vals[k] for k in HF])
     return rows
 try:
